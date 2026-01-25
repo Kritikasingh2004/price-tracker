@@ -1,5 +1,5 @@
 import { createClient } from "@/utils/supabase/server";
-// import { getProducts } from "./actions";
+import { getProducts } from "./actions";
 import AddProductForm from "@/components/AddProductForm";
 import ProductCard from "@/components/ProductCard";
 import { TrendingDown, Shield, Bell, Rabbit, LucideIcon } from "lucide-react";
@@ -8,12 +8,6 @@ import Image from "next/image";
 import { User } from "@supabase/supabase-js";
 import React from "react";
 import Link from "next/link";
-
-// --- Type Definitions ---
-export interface Product {
-  id: string;
-  [key: string]: any;
-}
 
 interface FeatureItem {
   icon: LucideIcon;
@@ -27,7 +21,7 @@ export default async function Home(): Promise<React.ReactNode> {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // const products: Product[] = user ? await getProducts() : [];
+  const products: Product[] = user ? await getProducts() : [];
 
   const FEATURES: FeatureItem[] = [
     {
@@ -91,35 +85,35 @@ export default async function Home(): Promise<React.ReactNode> {
             alerts you the moment a price drops on your favorite items.
           </p>
 
-          <AddProductForm user={user as User | null} />
+          <AddProductForm user={user as User} />
 
           {/* Features */}
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mt-20">
-            {FEATURES.map(({ icon: Icon, title, description }) => (
-              <div
-                key={title}
-                className="group bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="w-14 h-14 bg-rose-600 rounded-xl flex items-center justify-center mb-6 mx-auto shadow-lg shadow-rose-900/20 group-hover:scale-110 transition-transform">
-                  <Icon className="w-7 h-7 bg-rose-600 text-white" />
+          {products.length === 0 && (
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mt-20">
+              {FEATURES.map(({ icon: Icon, title, description }) => (
+                <div
+                  key={title}
+                  className="group bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="w-14 h-14 bg-rose-600 rounded-xl flex items-center justify-center mb-6 mx-auto shadow-lg shadow-rose-900/20 group-hover:scale-110 transition-transform">
+                    <Icon className="w-7 h-7 bg-rose-600 text-white" />
+                  </div>
+                  <h3 className="text-lg font-bold text-zinc-900 mb-3">
+                    {title}
+                  </h3>
+                  <p className="text-zinc-600 leading-relaxed">{description}</p>
                 </div>
-                <h3 className="text-lg font-bold text-zinc-900 mb-3">
-                  {title}
-                </h3>
-                <p className="text-zinc-600 leading-relaxed">{description}</p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* Products Grid */}
-      {/* {user && products.length > 0 && (
+      {user && products.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 pb-20">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl font-bold text-zinc-900">
-              Your Watchlist
-            </h3>
+            <h3 className="text-2xl font-bold text-zinc-900">Your Watchlist</h3>
             <span className="bg-zinc-100 text-zinc-600 px-3 py-1 rounded-md text-sm font-medium border border-zinc-200">
               {products.length} {products.length === 1 ? "item" : "items"}{" "}
               tracking
@@ -132,10 +126,10 @@ export default async function Home(): Promise<React.ReactNode> {
             ))}
           </div>
         </section>
-      )} */}
+      )}
 
       {/* Empty State */}
-      {/* {user && products.length === 0 && (
+      {user && products.length === 0 && (
         <section className="max-w-2xl mx-auto px-4 pb-20 text-center">
           <div className="bg-white/50 backdrop-blur-sm rounded-2xl border-2 border-dashed border-zinc-300 p-16">
             <TrendingDown className="w-16 h-16 text-zinc-300 mx-auto mb-4" />
@@ -148,7 +142,7 @@ export default async function Home(): Promise<React.ReactNode> {
             </p>
           </div>
         </section>
-      )} */}
+      )}
     </main>
   );
 }
