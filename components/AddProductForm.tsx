@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-// import { addProduct } from "@/app/actions";
+import { addProduct } from "@/app/actions";
 import AuthModal from "./AuthModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
-// import { toast } from "sonner";
+import { toast } from "sonner";
+import { User } from "@supabase/supabase-js";
 
-export default function AddProductForm({ user }: { user: any }) {
+export default function AddProductForm({ user }: { user: User }) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -16,26 +17,26 @@ export default function AddProductForm({ user }: { user: any }) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // if (!user) {
-    //   setShowAuthModal(true);
-    //   return;
-    // }
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
 
-    // setLoading(true);
+    setLoading(true);
 
-    // const formData = new FormData();
-    // formData.append("url", url);
+    const formData = new FormData();
+    formData.append("url", url);
 
-    // const result = await addProduct(formData);
+    const result = await addProduct(formData);
 
-    // if (result.error) {
-    //   toast.error(result.error);
-    // } else {
-    //   toast.success(result.message || "Product tracked successfully!");
-    //   setUrl("");
-    // }
+    if (result.error) {
+      toast.error(result.error);
+    } else {
+      toast.success(result.message || "Product tracked successfully!");
+      setUrl("");
+    }
 
-    // setLoading(false);
+    setLoading(false);
   };
 
   return (

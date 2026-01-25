@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-// import { deleteProduct } from "@/app/actions";
+import { deleteProduct } from "@/app/actions";
 import PriceChart from "./PriceChart";
 import {
   Card,
@@ -28,7 +28,8 @@ export default function ProductCard({ product }: { product: any }) {
     if (!confirm("Remove this product from tracking?")) return;
 
     setDeleting(true);
-    // await deleteProduct(product.id);
+    await deleteProduct(product.id);
+    setDeleting(false);
   };
 
   return (

@@ -10,7 +10,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-// import { getPriceHistory } from "@/app/actions";
+import { getPriceHistory } from "@/app/actions";
 import { Loader2 } from "lucide-react";
 
 export default function PriceChart({ productId }: { productId: string }) {
@@ -19,14 +19,14 @@ export default function PriceChart({ productId }: { productId: string }) {
 
   useEffect(() => {
     async function loadData() {
-      // const history = await getPriceHistory(productId);
+      const history = await getPriceHistory(productId);
 
-      // const chartData = history.map((item) => ({
-      //   date: new Date(item.checked_at).toLocaleDateString(),
-      //   price: parseFloat(item.price),
-      // }));
+      const chartData = history.map((item) => ({
+        date: new Date(item.checked_at).toLocaleDateString(),
+        price: parseFloat(item.price),
+      }));
 
-      // setData(chartData);
+      setData(chartData);
       setLoading(false);
     }
 
