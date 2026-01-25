@@ -29,7 +29,7 @@ export async function addProduct(formData: FormData) {
       throw new Error("User not authenticated");
     }
 
-    const productData = await scrapeProduct(url);
+    const productData: ScrapedProduct = await scrapeProduct(url);
 
     if (!productData.productName || !productData.currentPrice) {
       console.error("Incomplete product data:", productData);
@@ -38,7 +38,7 @@ export async function addProduct(formData: FormData) {
       };
     }
 
-    const newPrice = parseFloat(productData.currentPrice);
+    const newPrice = productData.currentPrice;
     const currency = productData.currencyCode || "USD";
 
     const { data: existingProduct } = await supabase
@@ -120,7 +120,7 @@ export async function deleteProduct(productId: string) {
   }
 }
 
-export async function getProducts() {
+export async function getProducts(): Promise<Product[]> {
   try {
     const supabase = await createClient();
     const { data, error } = await supabase
@@ -130,14 +130,16 @@ export async function getProducts() {
 
     if (error) throw error;
 
-    return data || [];
+    return (data as Product[]) || [];
   } catch (error) {
     console.error("Error fetching products:", error);
     return [];
   }
 }
 
-export async function getPriceHistory(productId: string) {
+export async function getPriceHistory(
+  productId: string,
+): Promise<PriceHistory[]> {
   try {
     const supabase = await createClient();
     const { data, error } = await supabase
@@ -148,7 +150,7 @@ export async function getPriceHistory(productId: string) {
 
     if (error) throw error;
 
-    return data || [];
+    return (data as PriceHistory[]) || [];
   } catch (error) {
     console.error("Error fetching price history:", error);
     return [];

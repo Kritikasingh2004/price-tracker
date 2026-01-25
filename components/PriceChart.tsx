@@ -14,7 +14,7 @@ import { getPriceHistory } from "@/app/actions";
 import { Loader2 } from "lucide-react";
 
 export default function PriceChart({ productId }: { productId: string }) {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<Array<{ date: string; price: number }>>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function PriceChart({ productId }: { productId: string }) {
 
       const chartData = history.map((item) => ({
         date: new Date(item.checked_at).toLocaleDateString(),
-        price: parseFloat(item.price),
+        price: Number(item.price),
       }));
 
       setData(chartData);

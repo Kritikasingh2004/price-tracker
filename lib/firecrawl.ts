@@ -2,7 +2,7 @@ import Firecrawl from "@mendable/firecrawl-js";
 
 const firecrawl = new Firecrawl({ apiKey: process.env.FIRECRAWL_API_KEY });
 
-export async function scrapeProduct(url: string) {
+export async function scrapeProduct(url: string): Promise<ScrapedProduct> {
   try {
     const result = await firecrawl.scrape(url, {
       formats: [
@@ -24,11 +24,13 @@ export async function scrapeProduct(url: string) {
       ],
     });
 
-    const extractedData = result.json;
+    const extractedData = result.json as ScrapedProduct | undefined;
 
     if (!extractedData || !extractedData.productName) {
       throw new Error("No data extracted from URL");
     }
+
+    return extractedData;
   } catch (error) {
     console.error("Firecrawl scrape error:", error);
     throw new Error(`Failed to scrape product: ${(error as Error).message}`);
