@@ -28,19 +28,18 @@ export default async function Home(): Promise<React.ReactNode> {
       icon: Rabbit,
       title: "Lightning Fast",
       description:
-        "Delta extracts real-time data in seconds, handling complex dynamic content effortlessly.",
+        "Extracts prices in seconds, effortlessly handling complex dynamic content.",
     },
     {
       icon: Shield,
       title: "Reliable Tracking",
       description:
-        "Our advanced systems ensure consistent monitoring across major e-commerce platforms.",
+        "Works across all major e-commerce sites with built-in anti-bot protection.",
     },
     {
       icon: Bell,
       title: "Instant Alerts",
-      description:
-        "Get notified immediately when a product hits your target price.",
+      description: "Get notified immediately when price drops.",
     },
   ];
 
@@ -69,39 +68,38 @@ export default async function Home(): Promise<React.ReactNode> {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-rose-50 text-rose-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-8 border border-rose-100 shadow-sm">
+          <div className="inline-flex items-center gap-2 bg-rose-100 text-rose-700 px-6 py-2 rounded-full text-sm font-medium mb-6 border border-rose-100 shadow-sm">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
             </span>
-            Introducing Delta: Direct Price Looting
+            Introducing Delta: Price Tracker
           </div>
 
-          <h2 className="text-5xl md:text-6xl font-extrabold text-zinc-900 mb-6 tracking-tight">
-            Shop Smarter, <span className="text-rose-600">Save Bigger.</span>
+          <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+            Shop Smarter,{" "}
+            <span className="text-rose-600">Save Bigger.</span>{" "}
           </h2>
-          <p className="text-xl text-zinc-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-            Stop overpaying. Delta tracks prices from any e-commerce site and
-            alerts you the moment a price drops on your favorite items.
+          <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+            Stop overpaying. Get alerts the moment a price drops on your
+            favorite items.
           </p>
 
           <AddProductForm user={user as User} />
 
           {/* Features */}
           {products.length === 0 && (
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mt-20">
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16">
               {FEATURES.map(({ icon: Icon, title, description }) => (
                 <div
                   key={title}
-                  className="group bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm hover:shadow-md transition-shadow"
+                  className="bg-white p-6 rounded-xl border border-gray-200"
                 >
-                  <div className="w-14 h-14 bg-rose-600 rounded-xl flex items-center justify-center mb-6 mx-auto shadow-lg shadow-rose-900/20 group-hover:scale-110 transition-transform">
-                    <Icon className="w-7 h-7 bg-rose-600 text-white" />
+                  <div className="w-12 h-12 bg-rose-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                    <Icon className="w-6 h-6 text-rose-600" />
                   </div>
-                  <h3 className="text-lg font-bold text-zinc-900 mb-3">
-                    {title}
-                  </h3>
-                  <p className="text-zinc-600 leading-relaxed">{description}</p>
+                  <h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
+                  <p className="text-sm text-gray-600">{description}</p>
                 </div>
               ))}
             </div>
