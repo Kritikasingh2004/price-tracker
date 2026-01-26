@@ -12,6 +12,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
   ExternalLink,
   Trash2,
   TrendingDown,
@@ -23,13 +32,13 @@ import Link from "next/link";
 export default function ProductCard({ product }: { product: Product }) {
   const [showChart, setShowChart] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const handleDelete = async () => {
-    if (!confirm("Remove this product from tracking?")) return;
-
     setDeleting(true);
     await deleteProduct(product.id);
     setDeleting(false);
+    setConfirmOpen(false);
   };
 
   return (
@@ -91,16 +100,44 @@ export default function ProductCard({ product }: { product: Product }) {
             </Link>
           </Button>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleDelete}
-            disabled={deleting}
-            className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 gap-1"
-          >
-            <Trash2 className="w-4 h-4" />
-            Remove
-          </Button>
+          <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={deleting}
+                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 gap-1"
+              >
+                <Trash2 className="w-4 h-4" />
+                Remove
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Remove product?</DialogTitle>
+                <DialogDescription>
+                  This will stop tracking this product. You can add it again
+                  later.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button
+                  variant="outline"
+                  onClick={() => setConfirmOpen(false)}
+                  disabled={deleting}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={handleDelete}
+                  disabled={deleting}
+                >
+                  {deleting ? "Removing..." : "Remove"}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
       </CardContent>
 
